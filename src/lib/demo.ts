@@ -35,12 +35,12 @@ export function mayDemoInput(date = nextSaturday()): TripInput {
 }
 
 /**
- * แผนเดโมสำหรับพิตช์ ใช้สถานที่จริงทั้ง 4 แห่ง (ตรวจจากเว็บทางการ): 2 คน งบ 2,500 บาท/คน
- * GIGIPAYNE รอบ 09:00 (พระราม 4) → MRT สายสีน้ำเงินไปสนามไชย → สุพรรณิการ์ ท่าเตียน → วัดโพธิ์ + มิวเซียมสยาม (ติดกัน ระบบเลือกลำดับเอง)
- * เริ่ม 08:30 เพื่อให้ทันรอบเช้าของสตูดิโอ ถ้าเริ่ม 10:00 จะต้องรอรอบ 13:00 แล้ววัดโพธิ์กับมิวเซียมสยามไม่พอเวลา
+ * แผนเดโมสำหรับพิตช์ เน้นเวิร์กช็อป ใช้สถานที่จริงทั้ง 3 แห่ง: 2 คน งบ 2,500 บาท/คน
+ * GIGIPAYNE รอบ 09:00 (พระราม 4) → MRT สายสีน้ำเงินไปสนามไชย → สุพรรณิการ์ ท่าเตียน → มาลัยรัดเกล้า ปากคลองตลาด (เดินต่อได้)
+ * เริ่ม 08:30 เพื่อให้ทันรอบเช้าของสตูดิโอ (ถ้าเริ่ม 10:00 จะได้รอบ 13:00 แทน) · pace 3 ระบบจะได้ไม่เติมกิจกรรมที่ไม่ใช่เวิร์กช็อป
  */
-export const DECK_NOTE = "ไปกัน 2 คน งบคนละ 2,500 อยากทำเวิร์กช็อปงานแฮนด์เมด กินอาหารไทยริมเจ้าพระยาแถวท่าเตียน ไหว้พระวัดโพธิ์ แล้วหลบแดดที่มิวเซียมสยาม";
-export const DECK_MUSTS = ["gigipayne-studio", "supanniga-tha-tien", "wat-pho", "museum-siam"];
+export const DECK_NOTE = "ไปกัน 2 คน งบคนละ 2,500 อยากทำเวิร์กช็อปงานแฮนด์เมด กินอาหารไทยริมเจ้าพระยาแถวท่าเตียน แล้วไปเกล้าผมมาลัยที่ปากคลองตลาด";
+export const DECK_MUSTS = ["gigipayne-studio", "supanniga-tha-tien", "malai-hair-pkt"];
 
 export function deckDemoInput(date = nextSaturday()): TripInput {
   return {
@@ -55,13 +55,13 @@ export function deckDemoInput(date = nextSaturday()): TripInput {
     budget: 5000,
     budgetMode: "perPerson",
     mode: "auto",
-    interests: ["craft", "culture", "food"],
+    interests: ["craft", "food"],
     indoorOnly: false,
     requireCafe: false,
     lowWalk: false,
     photo: false,
     includeLunch: true,
-    pace: 4,
+    pace: 3,
     note: DECK_NOTE,
   };
 }
