@@ -1,0 +1,315 @@
+{
+ "fetchedAt": "2026-11-25T00:00:00Z",
+ "places": [
+  {
+   "placeId": "PTEST001",
+   "status": "approved",
+   "name": "พิพิธภัณฑ์ทดสอบ เมืองเก่า",
+   "introduction": "คำอธิบายทดสอบของพิพิธภัณฑ์ทดสอบ เมืองเก่า",
+   "category": {
+    "categoryId": 3,
+    "name": "สถานที่ท่องเที่ยว"
+   },
+   "sha": null,
+   "latitude": "13.747",
+   "longitude": "100.493",
+   "location": {
+    "address": "ถนนทดสอบ",
+    "district": {
+     "districtId": 1,
+     "name": "พระนคร"
+    },
+    "subDistrict": {
+     "name": "แขวงทดสอบ"
+    },
+    "province": {
+     "name": "กรุงเทพมหานคร"
+    },
+    "postcode": "10200"
+   },
+   "thumbnailUrl": [],
+   "tags": [],
+   "viewer": 900,
+   "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "placeId": "PTEST002",
+   "status": "approved",
+   "name": "วัดทดสอบ ริมน้ำ",
+   "introduction": "คำอธิบายทดสอบของวัดทดสอบ ริมน้ำ",
+   "category": {
+    "categoryId": 3,
+    "name": "สถานที่ท่องเที่ยว"
+   },
+   "sha": null,
+   "latitude": "13.7445",
+   "longitude": "100.496",
+   "location": {
+    "address": "ถนนทดสอบ",
+    "district": {
+     "districtId": 1,
+     "name": "พระนคร"
+    },
+    "subDistrict": {
+     "name": "แขวงทดสอบ"
+    },
+    "province": {
+     "name": "กรุงเทพมหานคร"
+    },
+    "postcode": "10200"
+   },
+   "thumbnailUrl": [],
+   "tags": [],
+   "viewer": 800,
+   "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "placeId": "PTEST003",
+   "status": "approved",
+   "name": "หอศิลป์ทดสอบ ปทุมวัน",
+   "introduction": "คำอธิบายทดสอบของหอศิลป์ทดสอบ ปทุมวัน",
+   "category": {
+    "categoryId": 3,
+    "name": "สถานที่ท่องเที่ยว"
+   },
+   "sha": null,
+   "latitude": "13.7466",
+   "longitude": "100.53",
+   "location": {
+    "address": "ถนนทดสอบ",
+    "district": {
+     "districtId": 1,
+     "name": "ปทุมวัน"
+    },
+    "subDistrict": {
+     "name": "แขวงทดสอบ"
+    },
+    "province": {
+     "name": "กรุงเทพมหานคร"
+    },
+    "postcode": "10200"
+   },
+   "thumbnailUrl": [],
+   "tags": [],
+   "viewer": 700,
+   "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "placeId": "PTEST004",
+   "status": "approved",
+   "name": "ตลาดทดสอบ สัมพันธวงศ์",
+   "introduction": "คำอธิบายทดสอบของตลาดทดสอบ สัมพันธวงศ์",
+   "category": {
+    "categoryId": 3,
+    "name": "สถานที่ท่องเที่ยว"
+   },
+   "sha": null,
+   "latitude": "13.74",
+   "longitude": "100.51",
+   "location": {
+    "address": "ถนนทดสอบ",
+    "district": {
+     "districtId": 1,
+     "name": "สัมพันธวงศ์"
+    },
+    "subDistrict": {
+     "name": "แขวงทดสอบ"
+    },
+    "province": {
+     "name": "กรุงเทพมหานคร"
+    },
+    "postcode": "10200"
+   },
+   "thumbnailUrl": [],
+   "tags": [],
+   "viewer": 600,
+   "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "placeId": "PTEST005",
+   "status": "approved",
+   "name": "โรงแรมทดสอบ",
+   "introduction": "คำอธิบายทดสอบของโรงแรมทดสอบ",
+   "category": {
+    "categoryId": 3,
+    "name": "ที่พัก"
+   },
+   "sha": null,
+   "latitude": "13.746",
+   "longitude": "100.533",
+   "location": {
+    "address": "ถนนทดสอบ",
+    "district": {
+     "districtId": 1,
+     "name": "ปทุมวัน"
+    },
+    "subDistrict": {
+     "name": "แขวงทดสอบ"
+    },
+    "province": {
+     "name": "กรุงเทพมหานคร"
+    },
+    "postcode": "10200"
+   },
+   "thumbnailUrl": [],
+   "tags": [],
+   "viewer": 100,
+   "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "placeId": "PTEST006",
+   "status": "approved",
+   "name": "สถานที่ทดสอบต่างจังหวัด",
+   "introduction": "คำอธิบายทดสอบของสถานที่ทดสอบต่างจังหวัด",
+   "category": {
+    "categoryId": 3,
+    "name": "สถานที่ท่องเที่ยว"
+   },
+   "sha": null,
+   "latitude": "7.5",
+   "longitude": "99.3",
+   "location": {
+    "address": "ถนนทดสอบ",
+    "district": {
+     "districtId": 1,
+     "name": "สิเกา"
+    },
+    "subDistrict": {
+     "name": "แขวงทดสอบ"
+    },
+    "province": {
+     "name": "ตรัง"
+    },
+    "postcode": "10200"
+   },
+   "thumbnailUrl": [],
+   "tags": [],
+   "viewer": 100,
+   "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "placeId": "PTEST007",
+   "status": "approved",
+   "name": "สถานที่ทดสอบ บางเขน",
+   "introduction": "คำอธิบายทดสอบของสถานที่ทดสอบ บางเขน",
+   "category": {
+    "categoryId": 3,
+    "name": "สถานที่ท่องเที่ยว"
+   },
+   "sha": null,
+   "latitude": "13.87",
+   "longitude": "100.6",
+   "location": {
+    "address": "ถนนทดสอบ",
+    "district": {
+     "districtId": 1,
+     "name": "บางเขน"
+    },
+    "subDistrict": {
+     "name": "แขวงทดสอบ"
+    },
+    "province": {
+     "name": "กรุงเทพมหานคร"
+    },
+    "postcode": "10200"
+   },
+   "thumbnailUrl": [],
+   "tags": [],
+   "viewer": 100,
+   "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "placeId": "PTEST008",
+   "status": "pending",
+   "name": "สถานที่ทดสอบ รออนุมัติ",
+   "introduction": "คำอธิบายทดสอบของสถานที่ทดสอบ รออนุมัติ",
+   "category": {
+    "categoryId": 3,
+    "name": "สถานที่ท่องเที่ยว"
+   },
+   "sha": null,
+   "latitude": "13.746",
+   "longitude": "100.53",
+   "location": {
+    "address": "ถนนทดสอบ",
+    "district": {
+     "districtId": 1,
+     "name": "ปทุมวัน"
+    },
+    "subDistrict": {
+     "name": "แขวงทดสอบ"
+    },
+    "province": {
+     "name": "กรุงเทพมหานคร"
+    },
+    "postcode": "10200"
+   },
+   "thumbnailUrl": [],
+   "tags": [],
+   "viewer": 100,
+   "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "placeId": "PTEST009",
+   "status": "approved",
+   "name": "พิพิธภัณฑ์บ้านจิม ทอมป์สัน",
+   "introduction": "คำอธิบายทดสอบของพิพิธภัณฑ์บ้านจิม ทอมป์สัน",
+   "category": {
+    "categoryId": 3,
+    "name": "สถานที่ท่องเที่ยว"
+   },
+   "sha": null,
+   "latitude": "13.7494",
+   "longitude": "100.5282",
+   "location": {
+    "address": "ถนนทดสอบ",
+    "district": {
+     "districtId": 1,
+     "name": "ปทุมวัน"
+    },
+    "subDistrict": {
+     "name": "แขวงทดสอบ"
+    },
+    "province": {
+     "name": "กรุงเทพมหานคร"
+    },
+    "postcode": "10200"
+   },
+   "thumbnailUrl": [],
+   "tags": [],
+   "viewer": 100,
+   "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+   "placeId": "PTEST001",
+   "status": "approved",
+   "name": "พิพิธภัณฑ์ทดสอบ เมืองเก่า",
+   "introduction": "คำอธิบายทดสอบของพิพิธภัณฑ์ทดสอบ เมืองเก่า",
+   "category": {
+    "categoryId": 3,
+    "name": "สถานที่ท่องเที่ยว"
+   },
+   "sha": null,
+   "latitude": "13.747",
+   "longitude": "100.493",
+   "location": {
+    "address": "ถนนทดสอบ",
+    "district": {
+     "districtId": 1,
+     "name": "พระนคร"
+    },
+    "subDistrict": {
+     "name": "แขวงทดสอบ"
+    },
+    "province": {
+     "name": "กรุงเทพมหานคร"
+    },
+    "postcode": "10200"
+   },
+   "thumbnailUrl": [],
+   "tags": [],
+   "viewer": 900,
+   "updatedAt": "2026-10-01T00:00:00.000Z"
+  }
+ ]
+}

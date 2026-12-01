@@ -1,0 +1,7 @@
+[
+  { "id": "siam-bts", "name": "BTS สยาม", "lat": 13.7457, "lng": 100.5341 },
+  { "id": "stadium-bts", "name": "BTS สนามกีฬาแห่งชาติ", "lat": 13.7465, "lng": 100.529 },
+  { "id": "sanamchai-mrt", "name": "MRT สนามไชย", "lat": 13.7441, "lng": 100.4943 },
+  { "id": "wadmangkon-mrt", "name": "MRT วัดมังกร", "lat": 13.7424, "lng": 100.5102 },
+  { "id": "n-jim", "name": "บ้านจิม ทอมป์สัน", "lat": 13.7494, "lng": 100.5282 }
+]

@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* ONE DAY THAI LIFE — design tokens */
+@theme {
+  --color-canvas: #fffcf7;
+  --color-surface: #ffffff;
+  --color-cream: #f5e2c5;
+  --color-yellow: #f6cd62;
+  --color-orange: #e87a28;
+  /* ส้มสำหรับตัวอักษรและไอคอน: #e87a28 บนพื้นครีมได้แค่ 2.8:1 ไม่ผ่าน WCAG */
+  --color-orange-ink: #9f4c0c;
+  --color-gold: #a69056;
+  --color-olive: #5b5427;
+  --color-ink: #29271e;
+  --color-ink-soft: #5e5a4c;
+  --color-line: #ece3d3;
+  --color-danger: #b4321e;
+  --color-danger-bg: #fdeae4;
+  --color-warn-bg: #fff3dc;
+  --color-ok: #3f6b2a;
+  --color-ok-bg: #eaf2df;
+
+  --font-sans: "Noto Sans Thai", "DM Sans", system-ui, sans-serif;
+  --font-latin: "DM Sans", "Noto Sans Thai", system-ui, sans-serif;
+
+  --radius-card: 24px;
+  --radius-card-sm: 20px;
+  --radius-card-lg: 28px;
+}
+
+:root {
+  color-scheme: light;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --nav-h: 76px;
+}
+
+html {
+  background: var(--color-canvas);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+}
+
+/* ตัวเลขและอักษรละตินใช้ DM Sans */
+.num {
+  font-family: var(--font-latin);
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  background: var(--color-olive);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 999px;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* พื้นที่ด้านล่างเผื่อเมนูลอยและปุ่มติดขอบล่าง */
+.pb-nav {
+  padding-bottom: calc(var(--nav-h) + 28px + var(--safe-bottom));
+}
+.pb-nav-cta {
+  padding-bottom: calc(var(--nav-h) + 104px + var(--safe-bottom));
+}
+.bottom-nav {
+  bottom: calc(12px + var(--safe-bottom));
+}
+.sticky-cta {
+  bottom: calc(var(--nav-h) + 20px + var(--safe-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.anim-rise {
+  animation: rise 0.22s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .print-plain {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+  }
+}
