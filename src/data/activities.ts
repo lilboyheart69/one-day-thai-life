@@ -363,6 +363,7 @@ const DEMO_ACTIVITIES: Activity[] = [
     contact: { th: "LINE หรือ WhatsApp ตามที่แจ้งบนเว็บไซต์ (ไม่มีเบอร์โทรหรืออีเมลบนเว็บ)" },
     bookingUrl: "https://www.gigipayne.com/",
     gallery: ["workshop", "art"],
+    photos: [{ src: "photos/gigipayne-workshop.webp", alt: "ผู้สอนสาธิตการทำผ้ามัดย้อมสีครามให้ผู้เรียนที่โต๊ะเวิร์กช็อป", credit: "GIGIPAYNE Studio", license: "ภาพจากร้าน", page: "https://www.gigipayne.com/" }],
   },
   {
     id: "grandpalace-lunch",
@@ -435,6 +436,7 @@ const DEMO_ACTIVITIES: Activity[] = [
     contact: { th: "โทร 092 253 9251 · reservation@supannigagroup.com" },
     bookingUrl: "https://bookv5.chope.co/booking?rid=supannigathatien2202bkk&source=rest_website.supannigathatien&smart=1",
     gallery: ["food"],
+    photos: [{ src: "photos/supanniga-tha-tien.webp", alt: "ระเบียงริมแม่น้ำเจ้าพระยาของร้าน มองเห็นวัดอรุณฯ ฝั่งตรงข้าม", credit: "Supanniga Eating Room", license: "ภาพจากร้าน", page: "https://www.supannigaeatingroom.com/contact_riva.html" }],
   },
   {
     id: "riverside-coffee",

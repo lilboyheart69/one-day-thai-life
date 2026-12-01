@@ -44,5 +44,4 @@ data/tat-raw.json
 
 # build outputs and local-only files
 /dist-demo/
-/private-photos/
 /.impeccable/
