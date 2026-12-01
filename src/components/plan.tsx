@@ -917,12 +917,17 @@ function MapView({ plan, tl }: { plan: Plan; tl: Timeline }) {
     .map((p) => ({ ...p, n: nodeById(p.id)! }))
     .filter((p) => p.n);
   const legs = [...tl.entries.map((e) => e.legBefore), ...(tl.returnLeg ? [tl.returnLeg] : [])];
-  // แผนที่จริงได้เฉพาะเมื่อทุกจุดมีพิกัดจริง — สถานที่เดโมไม่มีพิกัด จึงใช้แผนผังจำลอง
-  const real = pts.length > 1 && pts.every((p) => p.n.lat != null && p.n.lng != null);
-  const approx = pts.filter((p) => p.n.approx);
+  // แผนที่จริงแสดงเฉพาะจุดที่มีพิกัดจริง; สถานที่เดโมไม่มีพิกัดจึงบอกไว้ใต้แผนที่แทนการเดาตำแหน่ง
+  const geo = pts.filter((p) => p.n.lat != null && p.n.lng != null);
+  const noGeo = pts.filter((p) => p.n.lat == null || p.n.lng == null);
+  const real = geo.some((p) => p.label !== "S" && p.label !== "E");
+  const at = (p: MapPt) => [p.n.lng!, p.n.lat!] as [number, number];
+  // ช่วงที่ข้ามสถานที่เดโม ลากเส้นต่อระหว่างจุดจริงที่อยู่ติดกัน เส้นทางจะได้ไม่ขาด
+  const gaps = geo.slice(1).flatMap((p, i) => (pts.indexOf(p) - pts.indexOf(geo[i]) > 1 ? [{ from: at(geo[i]), to: at(p), walk: false }] : []));
+  const approx = geo.filter((p) => p.n.approx);
   const ll = (p: MapPt) => `${p.n.lat},${p.n.lng}`;
   const gmaps = real
-    ? `https://www.google.com/maps/dir/?api=1&origin=${ll(pts[0])}&destination=${ll(pts[pts.length - 1])}${pts.length > 2 ? `&waypoints=${pts.slice(1, -1).map(ll).join("|")}` : ""}`
+    ? `https://www.google.com/maps/dir/?api=1&origin=${ll(geo[0])}&destination=${ll(geo[geo.length - 1])}${geo.length > 2 ? `&waypoints=${geo.slice(1, -1).map(ll).join("|")}` : ""}`
     : null;
   return (
     <section className="space-y-2" aria-labelledby="map-title">
@@ -935,11 +940,11 @@ function MapView({ plan, tl }: { plan: Plan; tl: Timeline }) {
       {real ? (
         <>
           <RealMap
-            pins={pts.map((p) => ({ label: p.label, lat: p.n.lat!, lng: p.n.lng!, approx: p.n.approx, end: p.label === "S" || p.label === "E" }))}
+            pins={geo.map((p) => ({ label: p.label, lat: p.n.lat!, lng: p.n.lng!, approx: p.n.approx, end: p.label === "S" || p.label === "E" }))}
             legs={legs.flatMap((l) => {
               const a = nodeById(l.from), b = nodeById(l.to);
               return a?.lat != null && b?.lat != null ? [{ from: [a.lng!, a.lat] as [number, number], to: [b.lng!, b.lat] as [number, number], walk: l.mode === "walk" }] : [];
-            })}
+            }).concat(gaps)}
             gmaps={gmaps!}
           />
         </>
@@ -1021,7 +1026,7 @@ function MapView({ plan, tl }: { plan: Plan; tl: Timeline }) {
       </ul>
       <p className="text-xs text-ink-soft">
         {real
-          ? `พิกัดจาก Wikidata และ OpenStreetMap${approx.length ? ` · จุด ${approx.map((p) => p.label).join(", ")} (ขอบประ) เป็นตำแหน่งโดยประมาณ ตรวจที่อยู่ก่อนไป` : ""}`
+          ? `พิกัดจาก Wikidata และ OpenStreetMap${approx.length ? ` · จุด ${approx.map((p) => p.label).join(", ")} (ขอบประ) เป็นตำแหน่งโดยประมาณ ตรวจที่อยู่ก่อนไป` : ""}${noGeo.length ? ` · จุด ${noGeo.map((p) => p.label).join(", ")} เป็นสถานที่เดโม ยังไม่มีพิกัดจริง จึงไม่แสดงบนแผนที่` : ""}`
           : "ตำแหน่งบนแผนผังใช้แสดงลำดับและระยะโดยประมาณเท่านั้น ปุ่ม “เปิดเส้นทาง” ใช้ได้เฉพาะช่วงที่ทั้งสองปลายมีที่อยู่ตรวจสอบได้"}
       </p>
     </section>
