@@ -35,7 +35,7 @@ import { computeTimeline } from "@/lib/timeline";
 import { sinceText, todayISO, trendFresh, trendingActivities } from "@/lib/trends";
 import type { Activity, CategoryId, ClusterId } from "@/lib/types";
 import { CLUSTERS } from "@/data/places";
-import { CategoryArt, CityScene, GalleryTile, primaryCategory, SCENES, sceneOf } from "./illustrations";
+import { CategoryArt, GalleryTile, primaryCategory, SCENES, sceneOf } from "./illustrations";
 import { RouteMap } from "./route";
 import { session } from "./session";
 import { go, useStore } from "./store";
@@ -169,6 +169,40 @@ function TrendingSection() {
 
 /* ───────── หน้าแรก ───────── */
 
+// ภาพประกอบของทีม เริ่มที่ภาพที่ 4 ตามที่ทีมเลือก แล้วปัดต่อไปจนครบ 7 ภาพ
+const HERO = [
+  [4, "ถนนย่านเยาวราชตอนพลบค่ำ มองไปเห็นวัดอรุณ"],
+  [5, "เสาชิงช้ายามค่ำ"],
+  [6, "ยักษ์ทวารบาลหน้าหลังคาวัด"],
+  [7, "เจดีย์ขาวกับพระพุทธรูปองค์ใหญ่ริมแม่น้ำ"],
+  [1, "กำแพงพระบรมมหาราชวังยามเย็น"],
+  [2, "วัดอรุณกับเรือในแม่น้ำเจ้าพระยา"],
+  [3, "ถนนเยาวราชกับป้ายไฟยามค่ำ"],
+] as const;
+
+function HeroCarousel() {
+  const [at, setAt] = useState(0);
+  return (
+    <div className="my-3">
+      <div
+        className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto rounded-[20px]"
+        aria-label="ภาพประกอบกรุงเทพฯ ปัดดูภาพถัดไป"
+        onScroll={(e) => setAt(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
+      >
+        {HERO.map(([n, alt]) => (
+          // eslint-disable-next-line @next/next/no-img-element -- static export
+          <img key={n} src={`hero/${n}.webp`} alt={alt} className="aspect-video w-full shrink-0 snap-center object-cover" />
+        ))}
+      </div>
+      <div className="mt-2 flex justify-center gap-1.5" aria-hidden>
+        {HERO.map(([n], i) => (
+          <span key={n} className={`h-1.5 rounded-full transition-all ${i === at ? "w-4 bg-ink" : "w-1.5 bg-ink/30"}`} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function HomeScreen() {
   const { plans } = useStore();
   const latest = plans.find((p) => p.savedAt);
@@ -201,7 +235,7 @@ export function HomeScreen() {
           มีวันว่าง ไปไหนดี?
         </h2>
         <p className="mt-1 text-sm">บอกความชอบ เวลา และงบ ระบบจัดแผนพร้อมเหตุผลและเวลาเดินทางให้</p>
-        <CityScene className="my-3 w-full" />
+        <HeroCarousel />
         <div className="flex flex-col gap-2 sm:flex-row">
           <Button size="lg" className="flex-1" onClick={() => go("plan-new")}>
             <Sparkles size={18} aria-hidden />
