@@ -6,6 +6,8 @@ import { OrganizerScreen } from "./organizer";
 import { PlanScreen, PlansScreen } from "./plan";
 import { StoreProvider, useRoute, useStore, type Route } from "./store";
 import { Wizard } from "./wizard";
+import { useEffect } from "react";
+import { getLocale, startEnglish } from "@/lib/i18n";
 
 const TABS = [
   { id: "home", label: "หน้าแรก", icon: Home, match: (r: Route) => r.name === "home" || r.name === "organizer" },
@@ -119,6 +121,9 @@ function Screens() {
 }
 
 export default function App() {
+  useEffect(() => {
+    if (getLocale() === "en") startEnglish();
+  }, []);
   return (
     <StoreProvider>
       <Screens />

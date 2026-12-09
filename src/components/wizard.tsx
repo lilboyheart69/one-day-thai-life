@@ -327,7 +327,9 @@ function StepNeeds({
                 {parsed.suggestions.map((s) => (
                   <div key={s.chip} className="flex flex-wrap items-center gap-2 rounded-2xl bg-canvas p-2">
                     <Badge tone={decided[s.chip] === "yes" ? "orange" : decided[s.chip] === "no" ? "outline" : "cream"}>{s.label}</Badge>
-                    <span className="min-w-0 flex-1 truncate text-xs text-ink-soft">จาก “{s.because}”</span>
+                    <span className="min-w-0 flex-1 truncate text-xs text-ink-soft">
+                      จาก “<span data-no-translate>{s.because}</span>”
+                    </span>
                     <div className="flex gap-1">
                       <button
                         type="button"

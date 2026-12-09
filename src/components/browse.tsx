@@ -16,7 +16,8 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { getLocale, setLocale } from "@/lib/i18n";
 import { ACTIVITIES, activityById } from "@/data/activities";
 import { bestInsert } from "@/lib/engine";
 import {
@@ -180,6 +181,22 @@ const HERO = [
   [3, "ถนนเยาวราชกับป้ายไฟยามค่ำ"],
 ] as const;
 
+function LangToggle() {
+  const [en, setEn] = useState(false);
+  useEffect(() => setEn(getLocale() === "en"), []);
+  return (
+    <button
+      type="button"
+      data-no-translate
+      onClick={() => setLocale(en ? "th" : "en")}
+      className="min-h-9 rounded-full bg-surface px-3 py-2 text-sm font-semibold ring-1 ring-line"
+      aria-label={en ? "เปลี่ยนเป็นภาษาไทย" : "Switch to English"}
+    >
+      {en ? "ไทย" : "EN"}
+    </button>
+  );
+}
+
 function HeroCarousel() {
   const [at, setAt] = useState(0);
   return (
@@ -213,10 +230,13 @@ export function HomeScreen() {
         <div>
           <p className="num text-[13px] font-bold tracking-[0.18em] text-olive">ONE DAY THAI LIFE</p>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-full bg-surface px-3 py-2 text-sm font-semibold ring-1 ring-line">
-          <MapPin size={15} className="text-orange-ink" aria-hidden />
-          กรุงเทพฯ
-        </span>
+        <div className="flex items-center gap-2">
+          <LangToggle />
+          <span className="inline-flex items-center gap-1 rounded-full bg-surface px-3 py-2 text-sm font-semibold ring-1 ring-line">
+            <MapPin size={15} className="text-orange-ink" aria-hidden />
+            กรุงเทพฯ
+          </span>
+        </div>
       </header>
 
       <section>
